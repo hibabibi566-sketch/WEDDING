@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faizan &amp; Hiba — Royal Wedding Invitation | January 2027</title>
+  <meta name="description" content="With the blessings of Almighty Allah, we cordially invite you to celebrate the wedding ceremonies of Faizan &amp; Hiba on 22, 23 &amp; 25 January 2027." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: {
+              950: '#160409',
+              900: '#240710',
+              800: '#380B19',
+              700: '#4F1024',
+            },
+            champagne: {
+              100: '#FDF9F1',
+              200: '#F7EEDB',
+              300: '#ECD9B6',
+            },
+            gold: {
+              300: '#F3DC99',
+              400: '#E2BD6B',
+              500: '#C99E48',
+              600: '#A67C2E',
+            }
+          },
+          fontFamily: {
+            display: ['"Cinzel Decorative"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float-slow': 'float 7s ease-in-out infinite',
+            'shimmer': 'shimmer 4s linear infinite',
+            'spin-slow': 'spin 28s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(1deg)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '100%': { backgroundPosition: '200% center' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #160409;
+      color: #FDF9F1;
+      overflow-x: hidden;
+    }
+
+    /* Royal Velvet Radial Background */
+    .bg-imperial-velvet {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(114, 24, 52, 0.45) 0%, rgba(36, 7, 16, 0.92) 55%, #160409 100%);
+    }
+
+    /* Gold Foil Text Effect */
+    .gold-foil {
+      background: linear-gradient(
+        110deg,
+        #b88934 0%,
+        #f5df9c 25%,
+        #d4a84f 50%,
+        #fff0be 75%,
+        #b88934 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    /* Ornate Gold Border Card with 3D Tilt */
+    .royal-card {
+      background: linear-gradient(155deg, rgba(56, 11, 25, 0.82) 0%, rgba(24, 4, 10, 0.94) 100%);
+      border: 1px solid rgba(226, 189, 107, 0.35);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        inset 0 0 24px rgba(226, 189, 107, 0.08);
+      backdrop-filter: blur(12px);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .royal-card:hover {
+      border-color: rgba(243, 220, 153, 0.7);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(201, 158, 72, 0.2),
+        inset 0 0 30px rgba(226, 189, 107, 0.14);
+    }
+
+    /* Corner Flourish Decorations */
+    .corner-ornament {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-color: rgba(226, 189, 107, 0.65);
+      pointer-events: none;
+    }
+    .corner-tl { top: 10px; left: 10px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .corner-tr { top: 10px; right: 10px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .corner-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .corner-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Envelope Seal Opening Overlay */
+    #envelope-overlay {
+      transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #160409; }
+    ::-webkit-scrollbar-thumb { background: #A67C2E; border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-imperial-velvet font-sans antialiased selection:bg-gold-500 selection:text-velvet-950">
+
+  <!-- Ambient Floating Gold Dust Canvas -->
+  <canvas id="gold-particles" class="fixed inset-0 pointer-events-none z-0 opacity-75"></canvas>
+
+  <!-- Royal Wax Seal Intro Overlay -->
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-velvet-950/98 px-6 text-center">
+    <div class="relative max-w-md w-full p-8 sm:p-10 rounded-2xl border border-gold-400/40 bg-gradient-to-b from-velvet-800/80 to-velvet-950 shadow-2xl">
+      <span class="corner-ornament corner-tl"></span>
+      <span class="corner-ornament corner-tr"></span>
+      <span class="corner-ornament corner-bl"></span>
+      <span class="corner-ornament corner-br"></span>
+
+      <p class="font-serif italic text-gold-300 text-lg tracking-wide mb-2">Bismillah-ir-Rahman-ir-Rahim</p>
+      <p class="text-xs uppercase tracking-[0.3em] text-champagne-300/80 mb-6">Royal Wedding Invitation</p>
+
+      <h1 class="font-script text-5xl sm:text-6xl gold-foil py-2 mb-2">Faizan &amp; Hiba</h1>
+      <p class="font-serif text-champagne-200 text-base sm:text-lg mb-8">January 22, 23 &amp; 25, 2027</p>
+
+      <button id="open-invite-btn" class="group relative inline-flex flex-col items-center justify-center focus:outline-none">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-1 shadow-[0_0_35px_rgba(226,189,107,0.45)] group-hover:scale-105 transition-transform duration-300">
+          <div class="w-full h-full rounded-full border-2 border-velvet-950/60 bg-gradient-to-tr from-velvet-800 to-velvet-700 flex items-center justify-center">
+            <span class="font-display text-gold-300 text-xl font-bold tracking-wider">F&amp;H</span>
+          </div>
+        </div>
+        <span class="mt-4 text-xs uppercase tracking-[0.28em] text-gold-300 group-hover:text-champagne-100 transition-colors">
+          Tap Seal to Open
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Music / Sound Toggle -->
+  <button id="music-toggle" aria-label="Toggle Ambient Chime" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-velvet-800/90 border border-gold-400/50 text-gold-300 shadow-lg backdrop-blur-md flex items-center justify-center hover:scale-105 transition-transform">
+    <svg id="music-icon-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+    </svg>
+    <svg id="music-icon-on" class="w-5 h-5 hidden animate-pulse text-gold-300" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+    </svg>
+  </button>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center relative overflow-hidden">
+      <!-- Rotating Mandala Ring -->
+      <div class="absolute w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full border border-gold-400/15 animate-spin-slow pointer-events-none"></div>
+      <div class="absolute w-[280px] h-[280px] sm:w-[450px] sm:h-[450px] rounded-full border border-dashed border-gold-400/20 pointer-events-none"></div>
+
+      <div class="max-w-2xl mx-auto animate-float-slow">
+        <p class="font-serif italic text-gold-300 text-lg sm:text-xl mb-3">
+          In the Name of Allah, the Most Beneficent, the Most Merciful
+        </p>
+
+        <!-- Ornamental Divider -->
+        <div class="flex items-center justify-center gap-3 my-4">
+          <span class="h-px w-14 sm:w-24 bg-gradient-to-r from-transparent to-gold-400"></span>
+          <span class="text-gold-400 text-sm">✦</span>
+          <span class="h-px w-14 sm:w-24 bg-gradient-to-l from-transparent to-gold-400"></span>
+        </div>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.32em] text-champagne-300/90 mb-5">
+          Together With Their Families
+        </p>
+
+        <h1 class="font-script text-6xl sm:text-8xl gold-foil leading-tight py-2">
+          Faizan
+        </h1>
+        <p class="font-display text-xl sm:text-2xl text-gold-300 tracking-[0.25em] my-1">&amp;</p>
+        <h2 class="font-script text-6xl sm:text-8xl gold-foil leading-tight py-2">
+          Hiba
+        </h2>
+
+        <p class="font-serif text-lg sm:text-2xl text-champagne-200 max-w-lg mx-auto mt-5 leading-relaxed">
+          Request the honour of your gracious presence &amp; blessings on the auspicious occasion of their Wedding Ceremonies
+        </p>
+
+        <!-- Date Badge -->
+        <div class="mt-8 inline-flex items-center gap-4 px-6 py-3 rounded-full border border-gold-400/45 bg-velvet-900/70 backdrop-blur-md shadow-lg">
+          <span class="font-display text-xs sm:text-sm tracking-[0.22em] text-gold-300 uppercase">
+            22 • 23 • 25 January 2027
+          </span>
+        </div>
+
+        <div class="mt-10">
+          <a href="#countdown" class="inline-flex flex-col items-center text-xs uppercase tracking-[0.25em] text-gold-300/80 hover:text-gold-300 transition-colors">
+            <span>Explore Events</span>
+            <svg class="w-4 h-4 mt-2 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE COUNTDOWN SECTION -->
+    <section id="countdown" class="py-14 px-5">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="royal-card rounded-2xl p-7 sm:p-10 text-center relative">
+          <span class="corner-ornament corner-tl"></span>
+          <span class="corner-ornament corner-tr"></span>
+          <span class="corner-ornament corner-bl"></span>
+          <span class="corner-ornament corner-br"></span>
+
+          <p class="text-xs uppercase tracking-[0.3em] text-gold-300 mb-2">Counting Down To The Celebrations</p>
+          <h3 class="font-display text-2xl sm:text-3xl text-champagne-100 mb-7">The Royal Union Begins In</h3>
+
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+            <div class="p-3 sm:p-5 rounded-xl bg-velvet-950/80 border border-gold-400/30">
+              <span id="cd-days" class="block font-display text-2xl sm:text-4xl gold-foil font-bold">000</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-champagne-300 mt-1 block">Days</span>
+            </div>
+            <div class="p-3 sm:p-5 rounded-xl bg-velvet-950/80 border border-gold-400/30">
+              <span id="cd-hours" class="block font-display text-2xl sm:text-4xl gold-foil font-bold">00</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-champagne-300 mt-1 block">Hours</span>
+            </div>
+            <div class="p-3 sm:p-5 rounded-xl bg-velvet-950/80 border border-gold-400/30">
+              <span id="cd-mins" class="block font-display text-2xl sm:text-4xl gold-foil font-bold">00</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-champagne-300 mt-1 block">Mins</span>
+            </div>
+            <div class="p-3 sm:p-5 rounded-xl bg-velvet-950/80 border border-gold-400/30">
+              <span id="cd-secs" class="block font-display text-2xl sm:text-4xl gold-foil font-bold">00</span>
+              <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-champagne-300 mt-1 block">Secs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEDDING EVENTS TIMELINE -->
+    <section id="events" class="py-16 px-5">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.32em] text-gold-300 mb-2">Save The Dates</p>
+          <h3 class="font-display text-3xl sm:text-4xl gold-foil">Wedding Festivities</h3>
+          <div class="flex items-center justify-center gap-3 mt-4">
+            <span class="h-px w-12 bg-gold-400/60"></span>
+            <span class="text-gold-400 text-xs">❖</span>
+            <span class="h-px w-12 bg-gold-400/60"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+          <!-- Event 1: Mehndi -->
+          <article class="royal-card tilt-card rounded-2xl p-7 text-center relative reveal flex flex-col justify-between">
+            <span class="corner-ornament corner-tl"></span>
+            <span class="corner-ornament corner-tr"></span>
+            <span class="corner-ornament corner-bl"></span>
+            <span class="corner-ornament corner-br"></span>
+
+            <div>
+              <div class="w-12 h-12 mx-auto mb-4 rounded-full border border-gold-400/50 bg-velvet-950/80 flex items-center justify-center text-gold-300 text-xl">
+                ✦
+              </div>
+              <span class="text-xs uppercase tracking-[0.26em] text-gold-300">Ceremony I</span>
+              <h4 class="font-display text-2xl text-champagne-100 mt-1 mb-3">Mehndi Night</h4>
+              <p class="font-serif italic text-champagne-300 text-base mb-5">
+                An evening of vibrant colours, henna, music &amp; joyful traditions
+              </p>
+
+              <div class="space-y-2 border-t border-b border-gold-400/20 py-4 text-sm text-champagne-200">
+                <p class="font-semibold text-gold-300">Friday, 22 January 2027</p>
+                <p>7:30 PM Onwards</p>
+                <p class="text-xs text-champagne-300/80 pt-1">Royal Banquet &amp; Marquee</p>
+              </div>
+            </div>
+
+            <button onclick="downloadICS('Mehndi Night - Faizan & Hiba', '20270122T193000', '20270122T233000', 'Wedding Mehndi Celebration of Faizan & Hiba')" class="mt-6 w-full py-2.5 px-4 rounded-lg border border-gold-400/50 text-xs uppercase tracking-[0.2em] text-gold-300 hover:bg-gold-500 hover:text-velvet-950 font-medium transition-colors">
+              + Add to Calendar
+            </button>
+          </article>
+
+          <!-- Event 2: Barat -->
+          <article class="royal-card tilt-card rounded-2xl p-7 text-center relative reveal flex flex-col justify-between md:-translate-y-3 border-gold-400/60">
+            <span class="corner-ornament corner-tl"></span>
+            <span class="corner-ornament corner-tr"></span>
+            <span class="corner-ornament corner-bl"></span>
+            <span class="corner-ornament corner-br"></span>
+
+            <div>
+              <div class="w-12 h-12 mx-auto mb-4 rounded-full border border-gold-400/70 bg-gradient-to-br from-gold-400/25 to-velvet-950 flex items-center justify-center text-gold-300 text-xl">
+                ♛
+              </div>
+              <span class="text-xs uppercase tracking-[0.26em] text-gold-300">Ceremony II</span>
+              <h4 class="font-display text-2xl gold-foil mt-1 mb-3">Shahi Barat</h4>
+              <p class="font-serif italic text-champagne-300 text-base mb-5">
+                The royal wedding procession &amp; sacred Nikah union
+              </p>
+
+              <div class="space-y-2 border-t border-b border-gold-400/20 py-4 text-sm text-champagne-200">
+                <p class="font-semibold text-gold-300">Saturday, 23 January 2027</p>
+                <p>7:00 PM — Reception of Barat</p>
+                <p>8:30 PM — Dinner</p>
+                <p class="text-xs text-champagne-300/80 pt-1">Grand Imperial Marquee</p>
+              </div>
+            </div>
+
+            <button onclick="downloadICS('Barat - Faizan & Hiba', '20270123T190000', '20270123T233000', 'Shahi Barat Ceremony of Faizan & Hiba')" class="mt-6 w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-xs uppercase tracking-[0.2em] text-velvet-950 font-semibold hover:opacity-95 transition-opacity shadow-md">
+              + Add to Calendar
+            </button>
+          </article>
+
+          <!-- Event 3: Walima -->
+          <article class="royal-card tilt-card rounded-2xl p-7 text-center relative reveal flex flex-col justify-between">
+            <span class="corner-ornament corner-tl"></span>
+            <span class="corner-ornament corner-tr"></span>
+            <span class="corner-ornament corner-bl"></span>
+            <span class="corner-ornament corner-br"></span>
+
+            <div>
+              <div class="w-12 h-12 mx-auto mb-4 rounded-full border border-gold-400/50 bg-velvet-950/80 flex items-center justify-center text-gold-300 text-xl">
+                ❖
+              </div>
+              <span class="text-xs uppercase tracking-[0.26em] text-gold-300">Ceremony III</span>
+              <h4 class="font-display text-2xl text-champagne-100 mt-1 mb-3">Walima Reception</h4>
+              <p class="font-serif italic text-champagne-300 text-base mb-5">
+                A grand celebratory feast honouring the newlyweds
+              </p>
+
+              <div class="space-y-2 border-t border-b border-gold-400/20 py-4 text-sm text-champagne-200">
+                <p class="font-semibold text-gold-300">Monday, 25 January 2027</p>
+                <p>7:30 PM — Guest Arrival</p>
+                <p>8:30 PM — Royal Dinner</p>
+                <p class="text-xs text-champagne-300/80 pt-1">Pearl Continental / Royal Hall</p>
+              </div>
+            </div>
+
+            <button onclick="downloadICS('Walima Reception - Faizan & Hiba', '20270125T193000', '20270125T233000', 'Walima Reception of Faizan & Hiba')" class="mt-6 w-full py-2.5 px-4 rounded-lg border border-gold-400/50 text-xs uppercase tracking-[0.2em] text-gold-300 hover:bg-gold-500 hover:text-velvet-950 font-medium transition-colors">
+              + Add to Calendar
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & BLESSINGS SECTION -->
+    <section id="rsvp" class="py-16 px-5">
+      <div class="max-w-xl mx-auto reveal">
+        <div class="royal-card rounded-2xl p-7 sm:p-10 relative">
+          <span class="corner-ornament corner-tl"></span>
+          <span class="corner-ornament corner-tr"></span>
+          <span class="corner-ornament corner-bl"></span>
+          <span class="corner-ornament corner-br"></span>
+
+          <div class="text-center mb-7">
+            <p class="text-xs uppercase tracking-[0.3em] text-gold-300 mb-2">Kindly Respond</p>
+            <h3 class="font-display text-2xl sm:text-3xl gold-foil">RSVP &amp; Wishes</h3>
+            <p class="font-serif text-champagne-300 text-base mt-2">
+              Your presence is the greatest gift of all
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="space-y-4">
+            <div>
+              <label class="block text-xs uppercase tracking-[0.18em] text-gold-300 mb-1.5">Guest Name</label>
+              <input type="text" id="guest-name" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-lg bg-velvet-950/90 border border-gold-400/35 text-champagne-100 placeholder-champagne-300/40 focus:outline-none focus:border-gold-400 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs uppercase tracking-[0.18em] text-gold-300 mb-1.5">Guests</label>
+                <select id="guest-count" class="w-full px-3 py-3 rounded-lg bg-velvet-950/90 border border-gold-400/35 text-champagne-100 focus:outline-none focus:border-gold-400 text-sm">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="Family">With Family</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-[0.18em] text-gold-300 mb-1.5">Attending</label>
+                <select id="guest-events" class="w-full px-3 py-3 rounded-lg bg-velvet-950/90 border border-gold-400/35 text-champagne-100 focus:outline-none focus:border-gold-400 text-sm">
+                  <option value="All Events">All Events</option>
+                  <option value="Mehndi & Barat">Mehndi &amp; Barat</option>
+                  <option value="Barat & Walima">Barat &amp; Walima</option>
+                  <option value="Walima Only">Walima Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-[0.18em] text-gold-300 mb-1.5">Dua / Message for Couple</label>
+              <textarea id="guest-message" rows="3" placeholder="Write your warm wishes..." class="w-full px-4 py-3 rounded-lg bg-velvet-950/90 border border-gold-400/35 text-champagne-100 placeholder-champagne-300/40 focus:outline-none focus:border-gold-400 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-lg bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 text-velvet-950 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.22em] shadow-lg hover:brightness-110 transition-all">
+              Confirm Attendance
+            </button>
+          </form>
+
+          <div id="rsvp-success" class="hidden mt-5 p-4 rounded-xl bg-velvet-950/90 border border-gold-400/50 text-center">
+            <p class="font-serif text-lg text-gold-300">JazakAllah Khair!</p>
+            <p class="text-xs text-champagne-200 mt-1">Thank you for confirming. We eagerly await welcoming you!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-5 text-center border-t border-gold-400/15 mt-8">
+      <p class="font-script text-4xl gold-foil mb-2">Faizan &amp; Hiba</p>
+      <p class="font-serif italic text-champagne-300 text-base">
+        Looking forward to celebrating this joyous milestone with you
+      </p>
+      <p class="text-[11px] uppercase tracking-[0.28em] text-gold-400/60 mt-5">
+        January 2027 • With Love &amp; Warm Regards
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Royal Wax Seal Overlay & Subtle Chime
+    const overlay = document.getElementById('envelope-overlay');
+    const openBtn = document.getElementById('open-invite-btn');
+    const musicToggle = document.getElementById('music-toggle');
+    const iconOff = document.getElementById('music-icon-off');
+    const iconOn = document.getElementById('music-icon-on');
+    let audioCtx = null;
+    let chimeInterval = null;
+    let isPlaying = false;
+
+    function playSoftChord() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [261.63, 329.63, 392.00, 493.88]; // Cmaj7 warm pad
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + idx * 0.12 + 0.4);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.12 + 3.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.12);
+          osc.stop(audioCtx.currentTime + idx * 0.12 + 3.3);
+        });
+      } catch (e) {}
+    }
+
+    function toggleSound(forceStart = false) {
+      if (forceStart && !isPlaying) {
+        isPlaying = true;
+        playSoftChord();
+        chimeInterval = setInterval(playSoftChord, 4800);
+        iconOff.classList.add('hidden');
+        iconOn.classList.remove('hidden');
+        return;
+      }
+      if (isPlaying) {
+        isPlaying = false;
+        clearInterval(chimeInterval);
+        iconOn.classList.add('hidden');
+        iconOff.classList.remove('hidden');
+      } else {
+        isPlaying = true;
+        playSoftChord();
+        chimeInterval = setInterval(playSoftChord, 4800);
+        iconOff.classList.add('hidden');
+        iconOn.classList.remove('hidden');
+      }
+    }
+
+    openBtn.addEventListener('click', () => {
+      overlay.classList.add('opened');
+      toggleSound(true);
+    });
+
+    musicToggle.addEventListener('click', () => toggleSound(false));
+
+    // 2. Live Countdown to 22 January 2027 (7:30 PM)
+    const targetDate = new Date('January 22, 2027 19:30:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 4. Subtle 3D Card Tilt Effect
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // 5. Add to Calendar (.ics Generator)
+    function downloadICS(title, start, end, desc) {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Faizan & Hiba Wedding//EN',
+        'BEGIN:VEVENT',
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${desc}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.replace(/\s+/g, '_')}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // 6. RSVP Form Handler
+    document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('rsvp-success').classList.remove('hidden');
+      this.reset();
+    });
+
+    // 7. Floating Gold Dust Particles
+    const canvas = document.getElementById('gold-particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function initParticles() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(45, Math.floor(width / 22));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -(Math.random() * 0.35 + 0.1),
+        alpha: Math.random() * 0.6 + 0.2
+      }));
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -5) p.y = height + 5;
+        if (p.x < -5) p.x = width + 5;
+        if (p.x > width + 5) p.x = -5;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 220, 153, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
